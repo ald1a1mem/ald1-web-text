@@ -162,7 +162,7 @@
             id="searchInput"
             type="text"
             oninput="handleSearch(this.value)"
-            placeholder="搜尋店名、原文、國家、聖水、弘大、俊抒、EP.19..."
+            placeholder="搜尋店名、國家、時間..."
             class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400 transition-all"
           />
           <button
@@ -175,7 +175,7 @@
           </button>
         </div>
 
-        <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+        <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0"></div>
           <button data-cat="全部" onclick="setCategory('全部')" class="cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-ink text-white shadow-sm">
             全部地點 <span id="countAll" class="ml-1 opacity-75 text-xs">0</span>
           </button>
@@ -282,7 +282,7 @@
     const PLACES_DATA = [
       {
         id: 1,
-        image: "",
+        image: "1.jpg",
         country: "韓國",
         zhName: "啄木鳥青少年修煉院",
         koName: "딱따구리 청소년수련원",
@@ -301,7 +301,7 @@
       },
       {
         id: 2,
-        image: "",
+        image: "2.jpg",
         country: "韓國",
         zhName: "Standard Bread 聖水店",
         koName: "스탠다드브레드 성수",
@@ -320,7 +320,7 @@
       },
       {
         id: 3,
-        image: "",
+        image: "3.jpg",
         country: "韓國",
         zhName: "陸會正宗鮭",
         koName: "육회바른연어",
@@ -339,7 +339,7 @@
       },
       {
         id: 4,
-        image: "",
+        image: "4.jpg",
         country: "韓國",
         zhName: "石島海帶湯 弘大直營店",
         koName: "돌섬미역국 홍대직영점",
@@ -358,7 +358,7 @@
       },
       {
         id: 5,
-        image: "",
+        image: "5.jpg",
         country: "韓國",
         zhName: "李如牛骨湯 總店",
         koName: "이여곰탕 본점",
@@ -377,7 +377,7 @@
       },
       {
         id: 6,
-        image: "",
+        image: "6.jpg",
         country: "韓國",
         zhName: "Sandwiches & Go",
         koName: "샌드위치 앤 고",
@@ -396,7 +396,7 @@
       },
       {
         id: 7,
-        image: "",
+        image: "7.jpg",
         country: "韓國",
         zhName: "白風車製菓店",
         koName: "하얀풍차제과점",
@@ -415,7 +415,7 @@
       },
       {
         id: 8,
-        image: "",
+        image: "8.jpg",
         country: "韓國",
         zhName: "蔚山療癒民宿",
         koName: "울산 힐링펜션",
@@ -434,7 +434,7 @@
       },
       {
         id: 9,
-        image: "",
+        image: "9.jpg",
         country: "韓國",
         zhName: "旺山海水浴場",
         koName: "왕산해수욕장",
@@ -453,7 +453,7 @@
       },
       {
         id: 10,
-        image: "",
+        image: "10.jpg",
         country: "韓國",
         zhName: "Jayden 29 民宿",
         koName: "제이든29펜션",
@@ -472,7 +472,7 @@
       },
       {
         id: 11,
-        image: "",
+        image: "11.jpg",
         country: "韓國",
         zhName: "Nabeya / 鍋屋",
         koName: "나베야",
@@ -491,7 +491,7 @@
       },
       {
         id: 12,
-        image: "",
+        image: "12.jpg",
         country: "韓國",
         zhName: "上海麻辣串 弘大店",
         koName: "상하이마라꼬치 홍대점",
@@ -510,7 +510,7 @@
       },
       {
         id: 13,
-        image: "",
+        image: "13.jpg",
         country: "韓國",
         zhName: "Weekly Bagel 弘大店",
         koName: "위클리베이글 홍대점",
@@ -526,7 +526,235 @@
         badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
         naverUrl: "https://map.naver.com/p/search/서울%20마포구%20홍익로%2010",
         googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+마포구+홍익로+10"
-      }
+      },
+      {
+        id: 14,
+        image: "14.jpg",
+        country: "台灣",
+        zhName: "鴻億釣具",
+        koName: "",
+        category: "其他",
+        region: "台灣 · 高雄旗津",
+        source: "261205 ALD1 LEO Twitter",
+        zhAddress: "高雄市旗津區海岸路12號",
+        koAddress: "",
+        note: "",
+        icon: "fa-camera",
+        gradient: "from-sky-500/20 via-cyan-300/15 to-amber-200/25",
+        accentColor: "text-sky-900",
+        badgeBg: "bg-sky-100/90 text-sky-900 border-sky-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=高雄市旗津區海岸路12號"
+      },
+      {
+        id: 15,
+        image: "15.jpg",
+        country: "台灣",
+        zhName: "大碗公冰·甜品 旗津直營店",
+        koName: "",
+        category: "餐廳",
+        region: "台灣 · 高雄旗津",
+        source: "261205 ALD1 LEO Twitter",
+        zhAddress: "高雄市旗津區廟前路78號",
+        koAddress: "",
+        note: "芒果綿綿冰",
+        icon: "fa-ice-cream",
+        gradient: "from-amber-500/20 via-yellow-300/15 to-orange-200/25",
+        accentColor: "text-amber-800",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=大碗公冰+甜品+旗津直營店+高雄市旗津區廟前路78號"
+      },
+      {
+        id: 16,
+        image: "16.jpg",
+        country: "印尼",
+        zhName: "Châteraisé Central Park Mall 店",
+        koName: "Châteraisé",
+        category: "餐廳",
+        region: "印尼 · 雅加達",
+        source: "261203 ALD1 鑫隆 Twitter、261202 LEO PC",
+        zhAddress: "印尼 西雅加達 Central Park Mall 地下一樓 L-119 & L-120 櫃位",
+        koAddress: "Central Park Mall, Lower Ground Unit L-119 & L-120, Jl. Let. Jend. S. Parman I No.Kav.28, Jakarta Barat",
+        note: "馬斯卡彭烤起司蛋糕、抹茶生乳捲切片",
+        icon: "fa-cake-candles",
+        gradient: "from-emerald-500/20 via-amber-200/20 to-rose-200/25",
+        accentColor: "text-emerald-900",
+        badgeBg: "bg-emerald-100/90 text-emerald-900 border-emerald-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=Chateraise+Central+Park+Mall+Jakarta"
+      },
+      {
+        id: 17,
+        image: "17.jpg",
+        country: "日本",
+        zhName: "府中競馬正門前站",
+        koName: "府中競馬正門前駅",
+        category: "拍攝地",
+        region: "日本 · 東京都府中市",
+        source: "261203 青春同盟 Hint3",
+        zhAddress: "東京都府中市八幡町1丁目",
+        koAddress: "東京都府中市八幡町１丁目",
+        note: "",
+        icon: "fa-train",
+        gradient: "from-rose-500/20 via-pink-300/15 to-amber-200/25",
+        accentColor: "text-rose-900",
+        badgeBg: "bg-rose-100/90 text-rose-900 border-rose-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=府中競馬正門前駅+東京都府中市八幡町1丁目"
+      },
+      {
+        id: 18,
+        image: "18.jpg",
+        country: "中國",
+        zhName: "潮牛郎·海鮮牛肉火鍋（國際會展中心店）",
+        koName: "",
+        category: "餐廳",
+        region: "中國 · 深圳寶安",
+        source: "261125 Untitled_41 Fansign Event SHENZHEN",
+        zhAddress: "廣東省深圳市寶安區福海街道展城社區橋和路315號德金花園F棟首層",
+        koAddress: "",
+        note: "ARNO & 安信",
+        icon: "fa-fire-burner",
+        gradient: "from-red-500/20 via-orange-300/15 to-amber-200/25",
+        accentColor: "text-red-900",
+        badgeBg: "bg-red-100/90 text-red-900 border-red-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=潮牛郎+海鲜牛肉火锅+深圳市宝安区福海街道桥和路315号"
+      },
+      {
+        id: 19,
+        image: "19.jpg",
+        country: "新加坡",
+        zhName: "LAVO 海岸義式餐廳與空中酒吧",
+        koName: "LAVO Coastal Italian Restaurant & Rooftop Bar",
+        category: "餐廳",
+        region: "新加坡 · 濱海灣",
+        source: "261125 Untitled_41 ",
+        zhAddress: "新加坡 018956 Bayfront Avenue 10號 濱海灣金沙酒店 第1座 57樓",
+        koAddress: "10 Bayfront Avenue, Marina Bay Sands, Hotel, Level 57 Tower 1, Singapore 018956",
+        note: "相沅｜The LAVO Meatball、黑松露薯條",
+        icon: "fa-utensils",
+        gradient: "from-amber-500/20 via-rose-300/15 to-sky-200/25",
+        accentColor: "text-amber-900",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=LAVO+Coastal+Italian+Restaurant+Rooftop+Bar+Marina+Bay+Sands+Singapore"
+      },
+      {
+        id: 20,
+        image: "20.jpg",
+        country: "新加坡",
+        zhName: "新加坡國家美術館",
+        koName: "내셔널 갤러리 싱가포르",
+        category: "拍攝地",
+        region: "新加坡 · 市政區",
+        source: "261125 Untitled_41",
+        zhAddress: "新加坡 178957 St Andrew's Road 1號",
+        koAddress: "1 St Andrew's Road, Singapore 178957",
+        note: "新加坡博物館",
+        icon: "fa-landmark",
+        gradient: "from-amber-500/20 via-stone-300/15 to-sky-200/25",
+        accentColor: "text-amber-900",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=National+Gallery+Singapore+1+St+Andrew's+Road"
+      },
+      {
+        id: 21,
+        image: "21.jpg",
+        country: "日本",
+        zhName: "大阪府立臨海運動中心",
+        koName: "大阪府立臨海スポーツセンター",
+        category: "拍攝地",
+        region: "日本 · 大阪府高石市",
+        source: "261122 ALD1 IG writemyeyes at MAMA",
+        zhAddress: "大阪府高石市高師濱丁6-1",
+        koAddress: "大阪府高石市高師浜丁6-1",
+        note: "安信分享",
+        icon: "fa-volleyball",
+        gradient: "from-rose-500/20 via-pink-300/15 to-amber-200/25",
+        accentColor: "text-rose-900",
+        badgeBg: "bg-rose-100/90 text-rose-900 border-rose-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=大阪府立臨海スポーツセンター+大阪府高石市高師浜丁6-1"
+      },
+      {
+        id: 22,
+        image: "22.jpg",
+        country: "韓國",
+        zhName: "Tim Hortons 上岩 DMC 店",
+        koName: "팀홀튼 상암DMC",
+        category: "餐廳",
+        region: "韓國 · 首爾上岩",
+        source: "261122 Talk to me Music Show behind",
+        zhAddress: "首爾特別市 麻浦區 城岩路 267 MBC 上岩大樓 1樓",
+        koAddress: "서울 마포구 성암로 267 MBC 상암사옥 1층",
+        note: "LEO 喝的咖啡",
+        icon: "fa-mug-hot",
+        gradient: "from-amber-500/20 via-orange-300/15 to-yellow-200/25",
+        accentColor: "text-amber-800",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "https://map.naver.com/p/search/서울%20마포구%20성암로%20267",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+마포구+성암로+267"
+      },
+      {
+        id: 23,
+        image: "23.jpg",
+        country: "韓國",
+        zhName: "百億咖啡 上岩店",
+        koName: "백억커피 상암점",
+        category: "餐廳",
+        region: "韓國 · 首爾上岩",
+        source: "261122 Talk to me Music Show behind (相沅)",
+        zhAddress: "首爾特別市 麻浦區 梅峰山路2街 1 1樓",
+        koAddress: "서울 마포구 매봉산로2길 1 1층",
+        note: "相沅咖啡",
+        icon: "fa-mug-saucer",
+        gradient: "from-stone-500/20 via-amber-200/20 to-orange-100/30",
+        accentColor: "text-stone-800",
+        badgeBg: "bg-stone-200/80 text-stone-900 border-stone-300",
+        naverUrl: "https://map.naver.com/p/search/서울%20마포구%20매봉산로2길%201",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+마포구+매봉산로2길+1"
+      },
+      {
+        id: 24,
+        image: "24.jpg",
+        country: "韓國",
+        zhName: "仁川 泰成水產",
+        koName: "인천 태성수산",
+        category: "餐廳",
+        region: "韓國 · 仁川",
+        source: "261117 俊抒生日直播",
+        zhAddress: "無詳細地址資訊",
+        koAddress: "",
+        note: "挪威生鮭魚生魚片蛋糕（純生魚片400g 2～3人份）",
+        icon: "fa-fish",
+        gradient: "from-rose-500/20 via-orange-300/15 to-amber-200/25",
+        accentColor: "text-rose-800",
+        badgeBg: "bg-rose-100/90 text-rose-900 border-rose-200",
+        naverUrl: "https://naver.me/x52zwMOV",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=인천+태성수산"
+      },
+      {
+        id: 25,
+        image: "25.jpg",
+        country: "台灣",
+        zhName: "旗津海水浴場",
+        koName: "",
+        category: "其他",
+        region: "台灣 · 高雄旗津",
+        source: "261205 ALD1 相炫 Twitter",
+        zhAddress: "高雄市旗津區振興里廟前路1號",
+        koAddress: "",
+        note: "",
+        icon: "fa-umbrella-beach",
+        gradient: "from-sky-500/20 via-cyan-300/15 to-amber-200/25",
+        accentColor: "text-sky-900",
+        badgeBg: "bg-sky-100/90 text-sky-900 border-sky-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=旗津海水浴場+高雄市旗津區廟前路1號"
+      },
     ];
 
     const STORAGE_KEY = "ald1_place_visited_ids_v1";
@@ -539,125 +767,55 @@
       visitedOnly: false
     };
 
-    function getPlaceImageSrc(place) {
-      if (place.image && place.image.trim() !== "") return place.image.trim();
-      return `./${place.id}.png`;
+    function getAvailableCategories() {
+      const base = ["全部", "拍攝地", "餐廳"];
+      const extra = [];
+      PLACES_DATA.forEach(p => {
+        const cat = (p.category || "").trim();
+        if (cat && !base.includes(cat) && !extra.includes(cat)) {
+          extra.push(cat);
+        }
+      });
+      return [...base, ...extra];
     }
 
-    function saveVisited() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...visitedIds]));
-      updateStatsAndProgress();
+    function getCategoryCount(cat) {
+      if (cat === "全部") return PLACES_DATA.length;
+      return PLACES_DATA.filter(p => (p.category || "").trim() === cat).length;
     }
 
-    function toggleVisited(id, event) {
-      if (event) event.stopPropagation();
-      if (visitedIds.has(id)) {
-        visitedIds.delete(id);
-        showToast("已取消踩點標記");
-      } else {
-        visitedIds.add(id);
-        showToast("已加入「我的朝聖進度」！");
-      }
-      saveVisited();
-      renderPlaces();
-    }
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      const categories = getAvailableCategories();
+      container.innerHTML = categories.map(cat => {
+        const count = getCategoryCount(cat);
+        const isActive = state.category === cat;
+        let iconHtml = "";
+        if (cat === "拍攝地") iconHtml = `<i class="fa-solid fa-clapperboard mr-1 text-indigo-500"></i>`;
+        else if (cat === "餐廳") iconHtml = `<i class="fa-solid fa-utensils mr-1 text-amber-600"></i>`;
+        else if (cat !== "全部") iconHtml = `<i class="fa-solid fa-tag mr-1 text-emerald-600"></i>`;
 
-    function toggleVisitedOnly() {
-      state.visitedOnly = !state.visitedOnly;
-      const btn = document.getElementById("visitedToggleBtn");
-      if (state.visitedOnly) {
-        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-rose-500 text-white border-rose-500 shadow-sm";
-        btn.querySelector(".fa-heart").className = "fa-solid fa-heart text-white";
-        btn.querySelector("#visitedBadgeCount").className = "px-1.5 py-0.2 rounded-full bg-white/25 text-white text-xs font-bold";
-      } else {
-        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-white text-ink border-stone-200 hover:border-rose-300 hover:bg-rose-50/60";
-        btn.querySelector(".fa-heart").className = "fa-solid fa-heart text-rose-500";
-        btn.querySelector("#visitedBadgeCount").className = "px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700 text-xs font-bold";
-      }
-      renderPlaces();
+        const label = cat === "全部" ? "全部地點" : cat;
+        const activeClass = isActive
+          ? "bg-ink text-white shadow-sm"
+          : "bg-paper text-muted hover:text-ink hover:bg-stone-200/70";
+
+        return `
+          <button
+            data-cat="${cat}"
+            onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
+            class="cat-btn ${isActive ? "active" : ""} shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${activeClass}"
+          >
+            ${iconHtml}${label} <span class="ml-1 opacity-75 text-xs">${count}</span>
+          </button>
+        `;
+      }).join("");
     }
 
     function setCategory(cat) {
       state.category = cat;
-      document.querySelectorAll(".cat-btn").forEach(btn => {
-        const isActive = btn.dataset.cat === cat;
-        btn.className = isActive
-          ? "cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-ink text-white shadow-sm"
-          : "cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-paper text-muted hover:text-ink hover:bg-stone-200/70";
-      });
+      renderCategoryTabs();
       renderPlaces();
-    }
-
-    function setCountry(country) {
-      state.country = country;
-      renderCountryFilters();
-      renderPlaces();
-    }
-
-    function handleSearch(val) {
-      state.search = val.trim();
-      document.getElementById("clearSearchBtn").classList.toggle("hidden", !state.search);
-      renderPlaces();
-    }
-
-    function clearSearch() {
-      const input = document.getElementById("searchInput");
-      input.value = "";
-      handleSearch("");
-      input.focus();
-    }
-
-    function resetAllFilters() {
-      state = { search: "", category: "全部", country: "全部", visitedOnly: false };
-      document.getElementById("searchInput").value = "";
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-
-      const btn = document.getElementById("visitedToggleBtn");
-      btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-white text-ink border-stone-200 hover:border-rose-300 hover:bg-rose-50/60";
-      btn.querySelector(".fa-heart").className = "fa-solid fa-heart text-rose-500";
-      btn.querySelector("#visitedBadgeCount").className = "px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700 text-xs font-bold";
-
-      setCategory("全部");
-      renderCountryFilters();
-      renderPlaces();
-    }
-
-    // 自動從 PLACES_DATA 收集所有出現過的國家（保持出現順序，不重複）
-    function getAvailableCountries() {
-      const countries = ["全部"];
-      PLACES_DATA.forEach(p => {
-        const c = (p.country || "").trim();
-        if (c && !countries.includes(c)) {
-          countries.push(c);
-        }
-      });
-      return countries;
-    }
-
-    function getCountryCount(country) {
-      if (country === "全部") return PLACES_DATA.length;
-      return PLACES_DATA.filter(p => (p.country || "").trim() === country).length;
-    }
-
-    function renderCountryFilters() {
-      const container = document.getElementById("countryFilters");
-      const countries = getAvailableCountries();
-      container.innerHTML = countries.map(country => {
-        const count = getCountryCount(country);
-        const active = state.country === country;
-        return `
-          <button
-            onclick="setCountry('${country.replace(/'/g, "\\'")}')"
-            class="px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
-              active
-                ? "bg-amber-400 text-ink border-amber-500 shadow-xs"
-                : "bg-paper text-muted border-stone-200/80 hover:border-amber-300 hover:text-ink"
-            }"
-          >
-            ${country} <span class="opacity-70">(${count})</span>
-          </button>
-        `;
-      }).join("");
     }
 
     function updateStatsAndProgress() {
@@ -670,13 +828,12 @@
       document.getElementById("statTotal").textContent = total;
       document.getElementById("statFilming").textContent = filming;
       document.getElementById("statFood").textContent = food;
-      document.getElementById("countAll").textContent = total;
-      document.getElementById("countFilming").textContent = filming;
-      document.getElementById("countFood").textContent = food;
 
       document.getElementById("visitedBadgeCount").textContent = visitedCount;
       document.getElementById("progressText").textContent = `${visitedCount} / ${total} (${pct}%)`;
       document.getElementById("progressBar").style.width = `${pct}%`;
+
+      renderCategoryTabs();
     }
 
     function copyText(text, label = "已複製") {
@@ -776,6 +933,7 @@
       grid.innerHTML = filtered.map(place => {
         const isVisited = visitedIds.has(place.id);
         const isFilming = place.category === "拍攝地";
+        const isFood = place.category === "餐廳";
         const hasLocalAddress = place.koAddress && place.koAddress.trim() !== "";
         const hasNaver = place.naverUrl && place.naverUrl.trim() !== "";
         const hasGoogle = place.googleUrl && place.googleUrl.trim() !== "";
@@ -783,7 +941,9 @@
 
         const categoryBadge = isFilming
           ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80"><i class="fa-solid fa-clapperboard text-[10px]"></i>拍攝地</span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/80"><i class="fa-solid fa-utensils text-[10px]"></i>餐廳</span>`;
+          : isFood
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/80"><i class="fa-solid fa-utensils text-[10px]"></i>餐廳</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/80"><i class="fa-solid fa-tag text-[10px]"></i>${place.category || "其他"}</span>`;
 
         const noteHtml = place.note
           ? `<div class="mt-3 px-3 py-2 rounded-xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950 flex items-start gap-2">
