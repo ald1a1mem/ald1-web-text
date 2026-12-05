@@ -3,19 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALPHA DRIVE ONE 投票網站</title>
+  <title>ALD1 朝聖地</title>
   <link rel="icon" type="image/png" href="https://github.com/ald1a1mem.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '"Noto Sans KR"', '"Noto Sans JP"', 'sans-serif'],
+            local: ['"Noto Sans KR"', '"Noto Sans JP"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF7F2',
+            card: '#FFFFFF',
+            ink: '#1E1B18',
+            muted: '#6E665F',
+            accent: '#E05A47',
+            accentSoft: '#FFF0ED',
+            naver: '#03C75A',
+            gmaps: '#4285F4',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(30, 27, 24, 0.08)',
+            card: '0 4px 20px -4px rgba(30, 27, 24, 0.06), 0 1px 3px rgba(30, 27, 24, 0.04)',
+            cardHover: '0 18px 36px -12px rgba(30, 27, 24, 0.14), 0 4px 12px rgba(30, 27, 24, 0.05)',
           }
         }
       }
@@ -23,996 +39,895 @@
   </script>
   <style>
     body {
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #FAF7F2;
+      background-image: radial-gradient(#E5DDD2 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1E1B18;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .glass-nav {
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    @keyframes popIn {
+      0% { transform: scale(0.8); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-slate-900 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-ink">
 
   <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <img 
-          src="https://github.com/ald1a1mem.png" 
-          alt="ALPHA DRIVE ONE" 
-          onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=A1&background=0f172a&color=fff&bold=true';"
-          class="w-9 h-9 rounded-full object-cover border border-slate-200 bg-slate-100 shrink-0"
+  <header class="glass-nav sticky top-0 z-30 border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" onclick="resetAllFilters()" class="flex items-center gap-2.5 group">
+        <img
+          src="https://github.com/ald1a1mem.png"
+          alt="ALD1 朝聖地"
+          class="w-9 h-9 rounded-xl object-cover border border-stone-200 shadow-sm group-hover:scale-105 transition-transform"
         />
-        <span class="font-bold text-slate-900 tracking-tight text-base sm:text-lg truncate">ALPHA DRIVE ONE 投票網站</span>
-      </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-bold text-lg tracking-tight text-ink">ALD1 朝聖地</span>
+          <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-medium">非即時更新</span>
+        </div>
+      </a>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- 站主管理按鈕 -->
-        <button id="adminToggleBtn" onclick="handleAdminToggle()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors">
-          <svg id="adminLockIcon" class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-          <span id="adminBtnText">站主管理</span>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="visitedToggleBtn"
+          onclick="toggleVisitedOnly()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white text-ink border-stone-200 hover:border-rose-300 hover:bg-rose-50/60"
+          title="只看已踩點地點"
+        >
+          <i class="fa-solid fa-heart text-rose-500"></i>
+          <span>已踩點</span>
+          <span id="visitedBadgeCount" class="px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">0</span>
         </button>
+
+        <a
+          href="https://x.com/ald1_place"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-ink text-white hover:bg-stone-800 transition-colors"
+        >
+          <i class="fa-brands fa-x-twitter"></i>
+          <span class="hidden sm:inline">@ald1_place</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- 主標題與雙時區時鐘區 -->
-  <section class="bg-white border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-            ALPHA DRIVE ONE 投票網站
+  <!-- 主視覺標題區 -->
+  <section id="top" class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-8 pb-6">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-stone-200/70 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
+        <div class="space-y-2.5 max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+            ALD1 朝聖地
           </h1>
-          <p class="mt-2 text-sm text-slate-500">
-            投票時間預設以韓國時間 (KST) 為準，請留意各 APP 實際截止時刻
+          <p class="text-muted text-sm sm:text-base leading-relaxed">
+            此網站為記錄成員們去過的地方 · 非即時更新
+            <span class="hidden sm:inline text-stone-300 mx-1">|</span>
+            <span class="block sm:inline text-amber-800 font-medium mt-1 sm:mt-0">
+              點擊卡片愛心印章即可記錄你的個人踩點進度 ✨
+            </span>
           </p>
         </div>
 
-        <!-- 雙時區即時對照錶 -->
-        <div class="grid grid-cols-2 gap-3 shrink-0">
-          <div class="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-              <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-              韓國時間 KST
+        <!-- 統計與朝聖進度卡 -->
+        <div class="bg-paper rounded-2xl p-4 sm:p-5 border border-stone-200/80 min-w-full sm:min-w-[310px] lg:w-[340px] space-y-3">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white rounded-xl py-2 px-2 border border-stone-200/60">
+              <div id="statTotal" class="text-xl font-extrabold text-ink">0</div>
+              <div class="text-[11px] text-muted font-medium">總計地點</div>
             </div>
-            <div id="kstClock" class="mt-1 font-mono text-lg sm:text-xl font-bold text-slate-900">--:--:--</div>
-            <div id="kstDate" class="text-[11px] text-slate-400 font-mono">----/--/--</div>
+            <div class="bg-white rounded-xl py-2 px-2 border border-stone-200/60">
+              <div id="statFilming" class="text-xl font-extrabold text-indigo-600">0</div>
+              <div class="text-[11px] text-muted font-medium">拍攝地</div>
+            </div>
+            <div class="bg-white rounded-xl py-2 px-2 border border-stone-200/60">
+              <div id="statFood" class="text-xl font-extrabold text-amber-600">0</div>
+              <div class="text-[11px] text-muted font-medium">餐廳美食</div>
+            </div>
           </div>
 
-          <div class="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              台灣時間 TST
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-ink flex items-center gap-1.5">
+                <i class="fa-solid fa-passport text-rose-500"></i>
+                我的朝聖進度
+              </span>
+              <span id="progressText" class="text-rose-600">0 / 0 (0%)</span>
             </div>
-            <div id="tstClock" class="mt-1 font-mono text-lg sm:text-xl font-bold text-slate-900">--:--:--</div>
-            <div id="tstDate" class="text-[11px] text-slate-400 font-mono">----/--/--</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 站主管理控制面板（登入後顯示） -->
-      <div id="adminPanel" class="hidden mt-6 pt-6 border-t border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
-              站主模式已啟用
-            </span>
-            <span class="text-xs text-slate-500 hidden sm:inline">可新增、編輯或匯出投票資料</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openVoteModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-              新增投票
-            </button>
-            <button onclick="openBackupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">
-              匯出 / 匯入備份
-            </button>
-            <button onclick="openPasswordModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">
-              修改密碼
-            </button>
+            <div class="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 主要內容區 -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    
-    <!-- 分頁導覽與搜尋列 -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-      <!-- 分類分頁 -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="categoryTabs">
-        <button data-tab="all" onclick="setTab('all')" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-slate-900 text-white">
-          全部投票 <span class="tab-count ml-1 text-xs opacity-75">0</span>
-        </button>
-        <button data-tab="comeback" onclick="setTab('comeback')" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
-          回歸打歌 <span class="tab-count ml-1 text-xs opacity-75">0</span>
-        </button>
-        <button data-tab="group" onclick="setTab('group')" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
-          團體投票 <span class="tab-count ml-1 text-xs opacity-75">0</span>
-        </button>
-        <button data-tab="individual" onclick="setTab('individual')" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
-          個人投票 <span class="tab-count ml-1 text-xs opacity-75">0</span>
-        </button>
-        <button data-tab="ended" onclick="setTab('ended')" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
-          已結束 <span class="tab-count ml-1 text-xs opacity-75">0</span>
-        </button>
+  <!-- 搜尋與篩選控制列 -->
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-6">
+    <div class="bg-white/90 rounded-2xl p-4 sm:p-5 shadow-card border border-stone-200/70 space-y-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="搜尋店名、原文、國家、聖水、弘大、俊抒、EP.19..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400 transition-all"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-ink p-1 cursor-pointer"
+            title="清除搜尋"
+          >
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+          <button data-cat="全部" onclick="setCategory('全部')" class="cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-ink text-white shadow-sm">
+            全部地點 <span id="countAll" class="ml-1 opacity-75 text-xs">0</span>
+          </button>
+          <button data-cat="拍攝地" onclick="setCategory('拍攝地')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-paper text-muted hover:text-ink hover:bg-stone-200/70">
+            <i class="fa-solid fa-clapperboard mr-1 text-indigo-500"></i>拍攝地 <span id="countFilming" class="ml-1 opacity-75 text-xs">0</span>
+          </button>
+          <button data-cat="餐廳" onclick="setCategory('餐廳')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-paper text-muted hover:text-ink hover:bg-stone-200/70">
+            <i class="fa-solid fa-utensils mr-1 text-amber-600"></i>餐廳 <span id="countFood" class="ml-1 opacity-75 text-xs">0</span>
+          </button>
+        </div>
       </div>
 
-      <!-- 搜尋框 -->
-      <div class="relative w-full sm:w-64 shrink-0">
-        <input 
-          type="text" 
-          id="searchInput" 
-          oninput="renderVotes()" 
-          placeholder="搜尋投票名稱或 APP..." 
-          class="w-full pl-9 pr-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400"
-        />
-        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
+      <!-- 國家篩選列（會自動依照資料中的 country 欄位新增國家按鈕） -->
+      <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-stone-100">
+        <span class="text-xs font-semibold text-muted flex items-center gap-1 mr-1">
+          <i class="fa-solid fa-earth-asia text-amber-600"></i>
+          國家：
+        </span>
+        <div id="countryFilters" class="flex flex-wrap items-center gap-1.5"></div>
+
+        <button
+          id="resetFiltersBtn"
+          onclick="resetAllFilters()"
+          class="hidden ml-auto text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline cursor-pointer"
+        >
+          重設所有條件
+        </button>
       </div>
     </div>
+  </section>
 
-    <!-- 個人投票專屬：成員篩選標籤列（僅在「個人投票」分頁顯示） -->
-    <div id="memberFilterBar" class="hidden mb-6 pb-2 border-b border-slate-200/80">
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="memberFilterButtons">
-        <!-- 由 JS 動態渲染 -->
+  <!-- 地點卡片列表 -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-16 flex-1">
+    <div class="flex items-center justify-between mb-4">
+      <p id="resultSummary" class="text-sm text-muted font-medium">顯示全部朝聖地點</p>
+    </div>
+
+    <div id="placesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- 空狀態 -->
+    <div id="emptyState" class="hidden bg-white rounded-3xl p-12 text-center border border-stone-200/80 shadow-card mt-4">
+      <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mx-auto mb-4">
+        <i class="fa-solid fa-map-location-dot"></i>
       </div>
+      <h3 class="text-lg font-bold text-ink mb-1">找不到符合條件的朝聖地點</h3>
+      <p class="text-sm text-muted mb-5">試試看清除關鍵字，或切換其他分類／國家標籤吧！</p>
+      <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-stone-800 transition-colors cursor-pointer">
+        顯示全部地點
+      </button>
     </div>
-
-    <!-- 投票卡片列表 -->
-    <div id="voteList" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-      <!-- 卡片由 JavaScript 動態渲染 -->
-    </div>
-
-    <!-- 空狀態提示 -->
-    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200">
-      <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-        </svg>
-      </div>
-      <h3 id="emptyTitle" class="text-base font-bold text-slate-900">目前沒有相關投票項目</h3>
-      <p id="emptyDesc" class="mt-1 text-sm text-slate-500 max-w-md mx-auto">切換其他分頁看看，或等待站主更新最新投票資訊。</p>
-    </div>
-
   </main>
 
+  <!-- 圖片放大燈箱 -->
+  <div id="lightboxModal" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center cursor-pointer" aria-label="關閉預覽">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[75vh] object-contain bg-stone-950" />
+      <div class="p-4 flex items-center justify-between gap-4 bg-white">
+        <div>
+          <div id="lightboxTitle" class="font-bold text-ink text-base"></div>
+          <div id="lightboxSub" class="text-xs text-muted"></div>
+        </div>
+        <span class="text-xs text-stone-400">點擊外部或按 ESC 關閉</span>
+      </div>
+    </div>
+  </div>
+
   <!-- 頁尾 -->
-  <footer class="bg-white border-t border-slate-200 mt-12">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex items-center justify-center text-xs text-slate-500">
-      <div>@ald1.a1mem</div>
+  <footer class="border-t border-stone-200/80 bg-white/70 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted">
+      <div class="flex items-center gap-2">
+        <span>Info:</span>
+        <a href="https://x.com/ald1_place" target="_blank" rel="noopener noreferrer" class="font-semibold text-ink hover:text-amber-700 underline decoration-amber-400/60 underline-offset-4">
+          @ald1_place (X)
+        </a>
+        <span class="text-stone-300">|</span>
+        <span>
+          Site by
+          <a href="https://www.threads.com/@ald1.a1mem" target="_blank" rel="noopener noreferrer" class="font-semibold text-ink hover:text-amber-700 underline decoration-amber-400/60 underline-offset-4">
+            @ald1.a1mem
+          </a>
+        </span>
+      </div>
+      <div class="text-xs text-stone-400">
+        朝聖前請留意店家營業時間與公休日資訊
+      </div>
     </div>
   </footer>
 
-  <!-- 彈窗：站主密碼驗證 -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-xl">
-      <h3 class="text-lg font-bold text-slate-900">站主身份驗證</h3>
-      <p class="mt-1 text-xs text-slate-500">請輸入管理密碼以新增或編輯投票資訊。</p>
-      <form onsubmit="submitLogin(event)" class="mt-4 space-y-4">
-        <div>
-          <input 
-            type="password" 
-            id="adminPasswordInput" 
-            placeholder="請輸入站主密碼" 
-            required
-            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-500"
-          />
-          <p id="loginErrorMsg" class="hidden mt-1.5 text-xs text-rose-600 font-medium">密碼錯誤，請重新輸入。</p>
-        </div>
-        <div class="flex items-center justify-end gap-2">
-          <button type="button" onclick="closeModal('loginModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">取消</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 rounded-lg">確認登入</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 彈窗：新增 / 編輯投票 -->
-  <div id="voteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl my-8">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h3 id="voteModalTitle" class="text-lg font-bold text-slate-900">新增投票資訊</h3>
-        <button onclick="closeModal('voteModal')" class="text-slate-400 hover:text-slate-600">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <form onsubmit="saveVote(event)" class="mt-4 space-y-4">
-        <input type="hidden" id="voteIdInput" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">分類分頁 *</label>
-            <select id="voteCategoryInput" onchange="toggleMemberField()" required class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500">
-              <option value="group">團體投票 (頒獎典禮/人氣賞)</option>
-              <option value="comeback">回歸打歌 (事前/生放投票)</option>
-              <option value="individual">個人投票</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">投票 APP / 平台 *</label>
-            <input type="text" id="voteAppInput" placeholder="例：Mnet Plus / IDOL CHAMP" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500" />
-          </div>
-        </div>
-
-        <!-- 個人投票時顯示：所屬成員標籤 -->
-        <div id="memberFieldWrapper" class="hidden">
-          <label class="block text-xs font-semibold text-slate-700 mb-1">所屬成員標籤（個人投票篩選用）</label>
-          <div class="flex gap-2">
-            <select id="voteMemberSelect" onchange="syncCustomMemberInput()" class="flex-1 px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500">
-              <option value="">不指定 / 通用</option>
-              <!-- 成員選項由 JS 動態填入 -->
-              <option value="__custom__">自訂輸入成員名稱...</option>
-            </select>
-            <input type="text" id="voteMemberCustomInput" placeholder="輸入成員名稱" class="hidden flex-1 px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">投票名稱 *</label>
-          <input type="text" id="voteTitleInput" placeholder="例：D AWARDS 2027 最佳男團人氣賞" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">開始時間 (KST 韓國時間) *</label>
-            <input type="datetime-local" id="voteStartInput" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">截止時間 (KST 韓國時間) *</label>
-            <input type="datetime-local" id="voteEndInput" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">補充時間說明（選填）</label>
-          <input type="text" id="votePeriodNoteInput" placeholder="例：每日 00:00 KST 重置票數 / 決賽輪" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">投票方式 *</label>
-          <textarea id="voteMethodInput" rows="4" placeholder="1. 下載並登入 APP&#10;2. 點選廣告領取每日免費投票券&#10;3. 搜尋 ALPHA DRIVE ONE 並投下全部票數" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">前往投票連結（選填，未填寫則顯示請開啟 APP）</label>
-          <input type="url" id="voteUrlInput" placeholder="https://..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500" />
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeModal('voteModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">取消</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 rounded-lg">儲存投票資訊</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 彈窗：匯出 / 匯入備份 -->
-  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h3 class="text-lg font-bold text-slate-900">資料備份與還原</h3>
-        <button onclick="closeModal('backupModal')" class="text-slate-400 hover:text-slate-600">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <p class="mt-2 text-xs text-slate-500">
-        資料目前儲存在此瀏覽器中。建議定期複製下方 JSON 代碼或下載備份檔保存；若需更新公開網頁預設資料，可將此代碼貼入原始碼的 <code class="bg-slate-100 px-1 rounded">DEFAULT_VOTES</code> 區塊。
-      </p>
-      <div class="mt-3">
-        <textarea id="backupJsonArea" rows="6" class="w-full p-3 font-mono text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none"></textarea>
-      </div>
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button onclick="copyBackupJson()" class="px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 rounded-lg">複製代碼</button>
-          <button onclick="downloadBackupFile()" class="px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 rounded-lg">下載 .json 檔</button>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="importBackupJson()" class="px-3.5 py-2 text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 rounded-lg">從上方代碼還原覆蓋</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 彈窗：修改站主密碼 -->
-  <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-xl">
-      <h3 class="text-lg font-bold text-slate-900">修改站主管理密碼</h3>
-      <form onsubmit="changeAdminPassword(event)" class="mt-4 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">新密碼</label>
-          <input type="password" id="newPasswordInput" required minlength="4" placeholder="至少 4 個字元" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-slate-500" />
-        </div>
-        <div class="flex items-center justify-end gap-2">
-          <button type="button" onclick="closeModal('passwordModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">取消</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 rounded-lg">儲存新密碼</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 提示通知 Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
-      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-      <span id="toastText">已複製到剪貼簿</span>
+  <!-- 複製成功提示 Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-ink text-white px-4 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2">
+      <i class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toastMsg">已複製地址</span>
     </div>
   </div>
 
   <script>
-    // 個人投票成員篩選清單（可依需要自行增減或改名，新增投票時也能直接選「自訂輸入成員名稱」）
-    const MEMBER_OPTIONS = ['俊抒', 'ARNO', 'LEO', '虔佑', '相沅', '鑫隆', '安信', '相炫'];
-
-    // 預設資料（你未來可以把匯出的備份貼在這裡覆蓋，就能讓所有粉絲在 GitHub Pages 同步看到最新投票）
-    const DEFAULT_VOTES = [
+    // 朝聖地點資料
+    // · country：填入國家名稱（例如 "韓國"、"日本"、"台灣"），篩選列會自動產生該國家的按鈕
+    // · naverUrl：韓國地點可填 Naver 地圖連結；非韓國地點請留空 ""，卡片就會自動只顯示 Google 地圖
+    const PLACES_DATA = [
       {
-        "id": "vote-1796053487805",
-        "category": "group",
-        "app": "IDOLCHAMP",
-        "title": "ASEA 2027 最佳男子團體、粉絲選擇獎 第五代歌手",
-        "start": "2026-11-26T11:00",
-        "end": "2026-12-13T23:59",
-        "periodNote": "",
-        "method": "1.下載並登入APP\n2.每票需30顆紅心；每天最多可投200票",
-        "url": ""
+        id: 1,
+        image: "",
+        country: "韓國",
+        zhName: "啄木鳥青少年修煉院",
+        koName: "딱따구리 청소년수련원",
+        category: "拍攝地",
+        region: "韓國 · 京畿道楊州市",
+        source: "ONE DREAM FOREVER EP.19、20",
+        zhAddress: "京畿道 楊州市 光積面 賢石路 313-44",
+        koAddress: "경기 양주시 광적면 현석로 313-44",
+        note: "",
+        icon: "fa-campground",
+        gradient: "from-emerald-500/20 via-teal-300/15 to-lime-200/25",
+        accentColor: "text-emerald-800",
+        badgeBg: "bg-emerald-100/90 text-emerald-900 border-emerald-200",
+        naverUrl: "https://map.naver.com/p/search/경기%20양주시%20광적면%20현석로%20313-44",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=경기+양주시+광적면+현석로+313-44"
       },
       {
-        "id": "vote-1796053220422",
-        "category": "group",
-        "app": "CHOEAEDOL（最愛豆）",
-        "title": "THE 41ST Golden Disc Awards 新人獎、專輯獎",
-        "start": "2026-12-08T00:00",
-        "end": "2027-01-03T23:30",
-        "periodNote": "當日投票於每日台灣時間22：30截止",
-        "method": "1.下載並登入APP\n2.請將APP更新至最新，並免過舊無法順利投票\n3.投票開始前收集愛心",
-        "url": ""
+        id: 2,
+        image: "",
+        country: "韓國",
+        zhName: "Standard Bread 聖水店",
+        koName: "스탠다드브레드 성수",
+        category: "餐廳",
+        region: "韓國 · 首爾聖水",
+        source: "260916 俊抒 PC JP 日記",
+        zhAddress: "首爾市城東區聖水二路18街37號1樓",
+        koAddress: "서울 성동구 성수이로18길 37 1층",
+        note: "",
+        icon: "fa-bread-slice",
+        gradient: "from-amber-500/20 via-orange-300/15 to-yellow-200/25",
+        accentColor: "text-amber-800",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "https://map.naver.com/p/search/서울%20성동구%20성수이로18길%2037",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+성동구+성수이로18길+37"
       },
       {
-        "id": "vote-1796053006848",
-        "category": "group",
-        "app": "THEFAN、my1pick",
-        "title": "2026 K-POP Music Video Awards 新人獎、人氣獎",
-        "start": "2026-11-30T00:00",
-        "end": "2026-12-07T23:59",
-        "periodNote": "無詳細截止時間",
-        "method": "1.下載並登入APP",
-        "url": ""
+        id: 3,
+        image: "",
+        country: "韓國",
+        zhName: "陸會正宗鮭",
+        koName: "육회바른연어",
+        category: "餐廳",
+        region: "韓國 · 分店資訊待補",
+        source: "260917 俊抒 PC",
+        zhAddress: "無詳細地址資訊",
+        koAddress: "",
+        note: "鮭魚蓋飯 & 鮭魚壽司",
+        icon: "fa-fish",
+        gradient: "from-rose-500/20 via-orange-300/15 to-amber-200/25",
+        accentColor: "text-rose-800",
+        badgeBg: "bg-rose-100/90 text-rose-900 border-rose-200",
+        naverUrl: "https://map.naver.com/p/search/육회바른연어",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=육회바른연어"
       },
       {
-        "id": "vote-1796050891177",
-        "category": "group",
-        "app": "Kiwing、IDOLPICK",
-        "title": "D AWARDS 2027 最佳男新人獎 預賽",
-        "start": "2026-11-18T11:00",
-        "end": "2026-12-08T16:00",
-        "periodNote": "",
-        "method": "1.下載並登入APP",
-        "url": ""
+        id: 4,
+        image: "",
+        country: "韓國",
+        zhName: "石島海帶湯 弘大直營店",
+        koName: "돌섬미역국 홍대직영점",
+        category: "餐廳",
+        region: "韓國 · 首爾弘大",
+        source: "260917 相沅 PC",
+        zhAddress: "首爾特別市麻浦區臥牛山路21街 12-6 1樓",
+        koAddress: "서울특별시 마포구 와우산로21길 12-6 1층",
+        note: "",
+        icon: "fa-bowl-food",
+        gradient: "from-teal-500/20 via-cyan-300/15 to-emerald-200/25",
+        accentColor: "text-teal-800",
+        badgeBg: "bg-teal-100/90 text-teal-900 border-teal-200",
+        naverUrl: "https://map.naver.com/p/search/서울특별시%20마포구%20와우산로21길%2012-6",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울특별시+마포구+와우산로21길+12-6"
+      },
+      {
+        id: 5,
+        image: "",
+        country: "韓國",
+        zhName: "李如牛骨湯 總店",
+        koName: "이여곰탕 본점",
+        category: "餐廳",
+        region: "韓國 · 首爾瑞草",
+        source: "260917 LEO PC",
+        zhAddress: "首爾特別市 瑞草區 瑞草大路46路 19-15",
+        koAddress: "서울 서초구 서초대로46길 19-15",
+        note: "",
+        icon: "fa-utensils",
+        gradient: "from-stone-500/20 via-amber-200/20 to-orange-100/30",
+        accentColor: "text-stone-800",
+        badgeBg: "bg-stone-200/80 text-stone-900 border-stone-300",
+        naverUrl: "https://map.naver.com/p/search/서울%20서초구%20서초대로46길%2019-15",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+서초구+서초대로46길+19-15"
+      },
+      {
+        id: 6,
+        image: "",
+        country: "韓國",
+        zhName: "Sandwiches & Go",
+        koName: "샌드위치 앤 고",
+        category: "餐廳",
+        region: "韓國 · 首爾新村／延世",
+        source: "260917 俊抒 PC",
+        zhAddress: "首爾特別市 西大門區 延世路2街 89 2樓局部",
+        koAddress: "서울특별시 서대문구 연세로2길 89 2층 일부",
+        note: "",
+        icon: "fa-burger",
+        gradient: "from-yellow-500/20 via-lime-300/15 to-amber-200/25",
+        accentColor: "text-yellow-900",
+        badgeBg: "bg-yellow-100/90 text-yellow-900 border-yellow-200",
+        naverUrl: "https://map.naver.com/p/search/서울특별시%20서대문구%20연세로2길%2089",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울특별시+서대문구+연세로2길+89"
+      },
+      {
+        id: 7,
+        image: "",
+        country: "韓國",
+        zhName: "白風車製菓店",
+        koName: "하얀풍차제과점",
+        category: "餐廳",
+        region: "韓國 · 京畿道水原靈通",
+        source: "260909 相炫 PC",
+        zhAddress: "京畿道 水原市 靈通區 靈通路 195 黃金廣場 1樓",
+        koAddress: "경기 수원시 영통구 영통로 195 골든스퀘어 1층",
+        note: "",
+        icon: "fa-cookie-bite",
+        gradient: "from-sky-500/20 via-indigo-200/20 to-amber-100/25",
+        accentColor: "text-sky-900",
+        badgeBg: "bg-sky-100/90 text-sky-900 border-sky-200",
+        naverUrl: "https://map.naver.com/p/search/경기%20수원시%20영통구%20영통로%20195",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=경기+수원시+영통구+영통로+195"
+      },
+      {
+        id: 8,
+        image: "",
+        country: "韓國",
+        zhName: "蔚山療癒民宿",
+        koName: "울산 힐링펜션",
+        category: "拍攝地",
+        region: "韓國 · 蔚山東區朱田",
+        source: "Untitled_27",
+        zhAddress: "蔚山廣域市 東區 朱田海岸길 212",
+        koAddress: "울산 동구 주전해안길 212",
+        note: "",
+        icon: "fa-house-chimney-window",
+        gradient: "from-cyan-500/20 via-sky-300/15 to-teal-200/25",
+        accentColor: "text-cyan-900",
+        badgeBg: "bg-cyan-100/90 text-cyan-900 border-cyan-200",
+        naverUrl: "https://map.naver.com/p/search/울산%20동구%20주전해안길%20212",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=울산+동구+주전해안길+212"
+      },
+      {
+        id: 9,
+        image: "",
+        country: "韓國",
+        zhName: "旺山海水浴場",
+        koName: "왕산해수욕장",
+        category: "拍攝地",
+        region: "韓國 · 仁川中區乙旺洞",
+        source: "ONE DREAM FOREVER EP.23",
+        zhAddress: "仁川廣域市 中區 乙旺洞 旺山海水浴場",
+        koAddress: "인천 중구 을왕동 왕산해수욕장",
+        note: "",
+        icon: "fa-umbrella-beach",
+        gradient: "from-blue-500/20 via-cyan-300/15 to-amber-100/30",
+        accentColor: "text-blue-900",
+        badgeBg: "bg-blue-100/90 text-blue-900 border-blue-200",
+        naverUrl: "https://map.naver.com/p/search/인천%20중구%20을왕동%20왕산해수욕장",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=인천+중구+을왕동+왕산해수욕장"
+      },
+      {
+        id: 10,
+        image: "",
+        country: "韓國",
+        zhName: "Jayden 29 民宿",
+        koName: "제이든29펜션",
+        category: "拍攝地",
+        region: "韓國 · 仁川中區龍游",
+        source: "ONE DREAM FOREVER EP.24",
+        zhAddress: "仁川廣域市 中區 龍游西路302번길 18 Jayden 29 民宿",
+        koAddress: "인천 중구 용유서로302번길 18 제이든29 펜션",
+        note: "",
+        icon: "fa-water",
+        gradient: "from-indigo-500/20 via-purple-300/15 to-pink-200/20",
+        accentColor: "text-indigo-900",
+        badgeBg: "bg-indigo-100/90 text-indigo-900 border-indigo-200",
+        naverUrl: "https://map.naver.com/p/search/인천%20중구%20용유서로302번길%2018",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=인천+중구+용유서로302번길+18"
+      },
+      {
+        id: 11,
+        image: "",
+        country: "韓國",
+        zhName: "Nabeya / 鍋屋",
+        koName: "나베야",
+        category: "餐廳",
+        region: "韓國 · 連鎖店",
+        source: "260910 LEO PC",
+        zhAddress: "無詳細地址資訊",
+        koAddress: "",
+        note: "連鎖店",
+        icon: "fa-fire-burner",
+        gradient: "from-red-500/20 via-orange-300/15 to-amber-200/25",
+        accentColor: "text-red-900",
+        badgeBg: "bg-red-100/90 text-red-900 border-red-200",
+        naverUrl: "https://map.naver.com/p/search/나베야",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=나베야"
+      },
+      {
+        id: 12,
+        image: "",
+        country: "韓國",
+        zhName: "上海麻辣串 弘大店",
+        koName: "상하이마라꼬치 홍대점",
+        category: "餐廳",
+        region: "韓國 · 首爾弘大",
+        source: "261127 LEO PC",
+        zhAddress: "首爾特別市 麻浦區 弘益路 10 101棟 140號",
+        koAddress: "서울 마포구 홍익로 10 101동 140호",
+        note: "宵夜（相沅的宵夜）",
+        icon: "fa-fire-burner",
+        gradient: "from-red-500/20 via-orange-300/15 to-amber-200/25",
+        accentColor: "text-red-900",
+        badgeBg: "bg-red-100/90 text-red-900 border-red-200",
+        naverUrl: "https://map.naver.com/p/search/서울%20마포구%20홍익로%2010",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+마포구+홍익로+10"
+      },
+      {
+        id: 13,
+        image: "",
+        country: "韓國",
+        zhName: "Weekly Bagel 弘大店",
+        koName: "위클리베이글 홍대점",
+        category: "餐廳",
+        region: "韓國 · 首爾弘大",
+        source: "261125 俊抒 PC",
+        zhAddress: "首爾特別市 麻浦區 弘益路 10 101棟 地下1樓 B111號",
+        koAddress: "서울 마포구 홍익로 10 101동 지층 B111호",
+        note: "生鮭魚貝果三明治（全麥貝果）",
+        icon: "fa-bread-slice",
+        gradient: "from-amber-500/20 via-orange-300/15 to-yellow-200/25",
+        accentColor: "text-amber-800",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "https://map.naver.com/p/search/서울%20마포구%20홍익로%2010",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+마포구+홍익로+10"
       }
     ];
 
-    const STORAGE_KEY = 'ald1_votes_data_v1';
-    const PWD_STORAGE_KEY = 'ald1_admin_pwd_v1';
-    const DEFAULT_PWD = 'wty1030';
+    const STORAGE_KEY = "ald1_place_visited_ids_v1";
+    let visitedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 
-    let votes = [];
-    let currentTab = 'all';
-    let currentMember = 'all';
-    let isAdmin = false;
+    let state = {
+      search: "",
+      category: "全部",
+      country: "全部",
+      visitedOnly: false
+    };
 
-    // 初始化
-    function init() {
-      populateMemberSelect();
-      const savedVotes = localStorage.getItem(STORAGE_KEY);
-      if (savedVotes) {
-        try {
-          votes = JSON.parse(savedVotes);
-        } catch (e) {
-          votes = [...DEFAULT_VOTES];
-        }
-      } else {
-        votes = [...DEFAULT_VOTES];
-        saveToStorage();
-      }
-
-      if (!localStorage.getItem(PWD_STORAGE_KEY)) {
-        localStorage.setItem(PWD_STORAGE_KEY, DEFAULT_PWD);
-      }
-
-      updateClocks();
-      setInterval(updateClocks, 1000);
-      renderVotes();
+    function getPlaceImageSrc(place) {
+      if (place.image && place.image.trim() !== "") return place.image.trim();
+      return `./${place.id}.png`;
     }
 
-    function populateMemberSelect() {
-      const select = document.getElementById('voteMemberSelect');
-      const customOpt = select.querySelector('option[value="__custom__"]');
-      MEMBER_OPTIONS.forEach(name => {
-        const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        select.insertBefore(opt, customOpt);
+    function saveVisited() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...visitedIds]));
+      updateStatsAndProgress();
+    }
+
+    function toggleVisited(id, event) {
+      if (event) event.stopPropagation();
+      if (visitedIds.has(id)) {
+        visitedIds.delete(id);
+        showToast("已取消踩點標記");
+      } else {
+        visitedIds.add(id);
+        showToast("已加入「我的朝聖進度」！");
+      }
+      saveVisited();
+      renderPlaces();
+    }
+
+    function toggleVisitedOnly() {
+      state.visitedOnly = !state.visitedOnly;
+      const btn = document.getElementById("visitedToggleBtn");
+      if (state.visitedOnly) {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-rose-500 text-white border-rose-500 shadow-sm";
+        btn.querySelector(".fa-heart").className = "fa-solid fa-heart text-white";
+        btn.querySelector("#visitedBadgeCount").className = "px-1.5 py-0.2 rounded-full bg-white/25 text-white text-xs font-bold";
+      } else {
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-white text-ink border-stone-200 hover:border-rose-300 hover:bg-rose-50/60";
+        btn.querySelector(".fa-heart").className = "fa-solid fa-heart text-rose-500";
+        btn.querySelector("#visitedBadgeCount").className = "px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700 text-xs font-bold";
+      }
+      renderPlaces();
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? "cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-ink text-white shadow-sm"
+          : "cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-paper text-muted hover:text-ink hover:bg-stone-200/70";
+      });
+      renderPlaces();
+    }
+
+    function setCountry(country) {
+      state.country = country;
+      renderCountryFilters();
+      renderPlaces();
+    }
+
+    function handleSearch(val) {
+      state.search = val.trim();
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !state.search);
+      renderPlaces();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      handleSearch("");
+      input.focus();
+    }
+
+    function resetAllFilters() {
+      state = { search: "", category: "全部", country: "全部", visitedOnly: false };
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+
+      const btn = document.getElementById("visitedToggleBtn");
+      btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer bg-white text-ink border-stone-200 hover:border-rose-300 hover:bg-rose-50/60";
+      btn.querySelector(".fa-heart").className = "fa-solid fa-heart text-rose-500";
+      btn.querySelector("#visitedBadgeCount").className = "px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700 text-xs font-bold";
+
+      setCategory("全部");
+      renderCountryFilters();
+      renderPlaces();
+    }
+
+    // 自動從 PLACES_DATA 收集所有出現過的國家（保持出現順序，不重複）
+    function getAvailableCountries() {
+      const countries = ["全部"];
+      PLACES_DATA.forEach(p => {
+        const c = (p.country || "").trim();
+        if (c && !countries.includes(c)) {
+          countries.push(c);
+        }
+      });
+      return countries;
+    }
+
+    function getCountryCount(country) {
+      if (country === "全部") return PLACES_DATA.length;
+      return PLACES_DATA.filter(p => (p.country || "").trim() === country).length;
+    }
+
+    function renderCountryFilters() {
+      const container = document.getElementById("countryFilters");
+      const countries = getAvailableCountries();
+      container.innerHTML = countries.map(country => {
+        const count = getCountryCount(country);
+        const active = state.country === country;
+        return `
+          <button
+            onclick="setCountry('${country.replace(/'/g, "\\'")}')"
+            class="px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+              active
+                ? "bg-amber-400 text-ink border-amber-500 shadow-xs"
+                : "bg-paper text-muted border-stone-200/80 hover:border-amber-300 hover:text-ink"
+            }"
+          >
+            ${country} <span class="opacity-70">(${count})</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateStatsAndProgress() {
+      const total = PLACES_DATA.length;
+      const filming = PLACES_DATA.filter(p => p.category === "拍攝地").length;
+      const food = PLACES_DATA.filter(p => p.category === "餐廳").length;
+      const visitedCount = PLACES_DATA.filter(p => visitedIds.has(p.id)).length;
+      const pct = total > 0 ? Math.round((visitedCount / total) * 100) : 0;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statFilming").textContent = filming;
+      document.getElementById("statFood").textContent = food;
+      document.getElementById("countAll").textContent = total;
+      document.getElementById("countFilming").textContent = filming;
+      document.getElementById("countFood").textContent = food;
+
+      document.getElementById("visitedBadgeCount").textContent = visitedCount;
+      document.getElementById("progressText").textContent = `${visitedCount} / ${total} (${pct}%)`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function copyText(text, label = "已複製") {
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`${label}：${text}`);
+      }).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`${label}：${text}`);
       });
     }
 
-    function toggleMemberField() {
-      const cat = document.getElementById('voteCategoryInput').value;
-      const wrapper = document.getElementById('memberFieldWrapper');
-      if (cat === 'individual') {
-        wrapper.classList.remove('hidden');
-      } else {
-        wrapper.classList.add('hidden');
-      }
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2200);
     }
 
-    function syncCustomMemberInput() {
-      const selectVal = document.getElementById('voteMemberSelect').value;
-      const customInput = document.getElementById('voteMemberCustomInput');
-      if (selectVal === '__custom__') {
-        customInput.classList.remove('hidden');
-        customInput.focus();
-      } else {
-        customInput.classList.add('hidden');
-      }
+    function openLightbox(src, title, sub) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxTitle").textContent = title;
+      document.getElementById("lightboxSub").textContent = sub;
+      document.getElementById("lightboxModal").classList.remove("hidden");
     }
 
-    function getMemberTagFromForm() {
-      const cat = document.getElementById('voteCategoryInput').value;
-      if (cat !== 'individual') return '';
-      const selectVal = document.getElementById('voteMemberSelect').value;
-      if (selectVal === '__custom__') {
-        return document.getElementById('voteMemberCustomInput').value.trim();
-      }
-      return selectVal;
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.add("hidden");
     }
 
-    function setMemberFormValue(memberVal) {
-      const select = document.getElementById('voteMemberSelect');
-      const customInput = document.getElementById('voteMemberCustomInput');
-      const val = (memberVal || '').trim();
-      if (!val) {
-        select.value = '';
-        customInput.value = '';
-        customInput.classList.add('hidden');
-        return;
-      }
-      const hasOption = Array.from(select.options).some(o => o.value === val);
-      if (hasOption) {
-        select.value = val;
-        customInput.value = '';
-        customInput.classList.add('hidden');
-      } else {
-        select.value = '__custom__';
-        customInput.value = val;
-        customInput.classList.remove('hidden');
-      }
-    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
 
-    function saveToStorage() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(votes));
-    }
+    function getFilteredPlaces() {
+      return PLACES_DATA.filter(place => {
+        if (state.category !== "全部" && place.category !== state.category) return false;
+        if (state.country !== "全部" && (place.country || "").trim() !== state.country) return false;
+        if (state.visitedOnly && !visitedIds.has(place.id)) return false;
 
-    // 雙時區時鐘更新 (KST UTC+9 / TST UTC+8)
-    function updateClocks() {
-      const now = new Date();
-      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-      
-      const kst = new Date(utc + (3600000 * 9));
-      const tst = new Date(utc + (3600000 * 8));
-
-      document.getElementById('kstClock').textContent = formatTime(kst);
-      document.getElementById('kstDate').textContent = formatDate(kst);
-      document.getElementById('tstClock').textContent = formatTime(tst);
-      document.getElementById('tstDate').textContent = formatDate(tst);
-    }
-
-    function formatTime(d) {
-      return [d.getHours(), d.getMinutes(), d.getSeconds()]
-        .map(n => String(n).padStart(2, '0'))
-        .join(':');
-    }
-
-    function formatDate(d) {
-      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    // 將 YYYY-MM-DDTHH:mm 轉為 KST 的 Date 物件進行精準狀態比對
-    function parseKstDate(dateStr) {
-      if (!dateStr) return new Date();
-      return new Date(dateStr + ':00+09:00');
-    }
-
-    function getVoteStatus(vote) {
-      const now = new Date();
-      const start = parseKstDate(vote.start);
-      const end = parseKstDate(vote.end);
-
-      if (now < start) {
-        const diffDays = Math.ceil((start - now) / (1000 * 60 * 60 * 24));
-        return {
-          code: 'upcoming',
-          label: `${diffDays} 天後開始`,
-          badgeClass: 'bg-amber-50 text-amber-700 border-amber-200'
-        };
-      } else if (now >= start && now <= end) {
-        const diffMs = end - now;
-        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        const diffHours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const timeText = diffDays > 0 ? `進行中 · 剩 ${diffDays} 天` : `進行中 · 剩 ${Math.max(1, diffHours)} 小時`;
-        return {
-          code: 'active',
-          label: timeText,
-          badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200'
-        };
-      } else {
-        return {
-          code: 'ended',
-          label: '已結束',
-          badgeClass: 'bg-slate-100 text-slate-500 border-slate-200'
-        };
-      }
-    }
-
-    function formatDisplayPeriod(startStr, endStr) {
-      const s = startStr.replace('T', ' ');
-      const e = endStr.replace('T', ' ');
-      return `${s} ~ ${e} (KST)`;
-    }
-
-    function getCategoryLabel(cat) {
-      const map = {
-        comeback: '回歸打歌',
-        group: '團體投票',
-        individual: '個人投票'
-      };
-      return map[cat] || '團體投票';
-    }
-
-    // 分頁切換
-    function setTab(tab) {
-      currentTab = tab;
-      if (tab !== 'individual') {
-        currentMember = 'all';
-      }
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        if (btn.dataset.tab === tab) {
-          btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-slate-900 text-white';
-        } else {
-          btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
-        }
-      });
-      renderVotes();
-    }
-
-    // 成員篩選切換（個人投票分頁專用）
-    function setMemberFilter(member) {
-      currentMember = member;
-      renderVotes();
-    }
-
-    function renderMemberFilterBar(activeIndividualVotes) {
-      const bar = document.getElementById('memberFilterBar');
-      const container = document.getElementById('memberFilterButtons');
-
-      if (currentTab !== 'individual') {
-        bar.classList.add('hidden');
-        return;
-      }
-
-      bar.classList.remove('hidden');
-
-      // 彙整可用成員標籤：預設成員清單 + 資料中曾出現的自訂成員
-      const extraMembers = activeIndividualVotes
-        .map(v => (v.member || '').trim())
-        .filter(m => m && !MEMBER_OPTIONS.includes(m));
-      const allMembers = [...MEMBER_OPTIONS, ...Array.from(new Set(extraMembers))];
-
-      // 確保目前選中的成員若不在清單中則重設為全部
-      if (currentMember !== 'all' && !allMembers.includes(currentMember)) {
-        currentMember = 'all';
-      }
-
-      const buttonsHtml = [
-        `<button onclick="setMemberFilter('all')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${currentMember === 'all' ? 'bg-slate-800 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
-          全部成員 (${activeIndividualVotes.length})
-        </button>`,
-        ...allMembers.map(m => {
-          const count = activeIndividualVotes.filter(v => (v.member || '').trim() === m).length;
-          const activeClass = currentMember === m
-            ? 'bg-slate-800 text-white'
-            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
-          return `<button onclick="setMemberFilter('${escapeHtml(m)}')" class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${activeClass}">
-            ${escapeHtml(m)} (${count})
-          </button>`;
-        })
-      ].join('');
-
-      container.innerHTML = buttonsHtml;
-    }
-
-    // 渲染投票列表
-    function renderVotes() {
-      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-      
-      // 計算各分頁數量
-      const counts = { all: 0, comeback: 0, group: 0, individual: 0, ended: 0 };
-      const activeIndividualVotes = [];
-
-      votes.forEach(v => {
-        const st = getVoteStatus(v);
-        if (st.code === 'ended') {
-          counts.ended++;
-        } else {
-          counts.all++;
-          if (counts[v.category] !== undefined) counts[v.category]++;
-          if (v.category === 'individual') activeIndividualVotes.push(v);
-        }
-      });
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const t = btn.dataset.tab;
-        const countSpan = btn.querySelector('.tab-count');
-        if (countSpan) countSpan.textContent = counts[t] || 0;
-      });
-
-      // 渲染個人投票專屬成員篩選列
-      renderMemberFilterBar(activeIndividualVotes);
-
-      // 篩選
-      let filtered = votes.filter(v => {
-        const st = getVoteStatus(v);
-        if (currentTab === 'ended') {
-          if (st.code !== 'ended') return false;
-        } else {
-          if (st.code === 'ended') return false;
-          if (currentTab !== 'all' && v.category !== currentTab) return false;
-        }
-
-        if (currentTab === 'individual' && currentMember !== 'all') {
-          if ((v.member || '').trim() !== currentMember) return false;
-        }
-
-        if (keyword) {
-          const haystack = `${v.title} ${v.app} ${v.member || ''} ${v.method}`.toLowerCase();
-          if (!haystack.includes(keyword)) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          const haystack = [
+            place.country,
+            place.zhName,
+            place.koName,
+            place.region,
+            place.source,
+            place.zhAddress,
+            place.koAddress,
+            place.note
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) return false;
         }
         return true;
       });
+    }
 
-      // 排序：進行中優先，其次依截止時間先後排序
-      filtered.sort((a, b) => {
-        const stA = getVoteStatus(a).code;
-        const stB = getVoteStatus(b).code;
-        const order = { active: 1, upcoming: 2, ended: 3 };
-        if (order[stA] !== order[stB]) return order[stA] - order[stB];
-        return parseKstDate(a.end) - parseKstDate(b.end);
-      });
+    function renderPlaces() {
+      const filtered = getFilteredPlaces();
+      const grid = document.getElementById("placesGrid");
+      const empty = document.getElementById("emptyState");
+      const summary = document.getElementById("resultSummary");
+      const resetBtn = document.getElementById("resetFiltersBtn");
 
-      const listEl = document.getElementById('voteList');
-      const emptyEl = document.getElementById('emptyState');
+      const hasActiveFilter = state.search || state.category !== "全部" || state.country !== "全部" || state.visitedOnly;
+      resetBtn.classList.toggle("hidden", !hasActiveFilter);
+
+      const parts = [];
+      if (state.visitedOnly) parts.push("已踩點");
+      if (state.category !== "全部") parts.push(state.category);
+      if (state.country !== "全部") parts.push(state.country);
+      if (state.search) parts.push(`「${state.search}」`);
+      summary.textContent = parts.length
+        ? `篩選結果：共 ${filtered.length} 個地點（${parts.join(" · ")}）`
+        : `顯示全部 ${filtered.length} 個朝聖地點`;
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '';
-        emptyEl.classList.remove('hidden');
-        if (currentTab === 'individual' && currentMember !== 'all' && !keyword) {
-          document.getElementById('emptyTitle').textContent = `目前沒有 ${currentMember} 的進行中投票`;
-          document.getElementById('emptyDesc').textContent = '可以切換其他成員標籤查看，或回到「全部成員」。';
-        } else if (currentTab === 'individual' && !keyword) {
-          document.getElementById('emptyTitle').textContent = '目前沒有進行中的個人投票';
-          document.getElementById('emptyDesc').textContent = '若有新的成員個人投票資訊，將會更新在這裡。';
-        } else {
-          document.getElementById('emptyTitle').textContent = '目前沒有符合條件的投票項目';
-          document.getElementById('emptyDesc').textContent = '可以切換其他分類分頁，或清除搜尋關鍵字查看全部內容。';
-        }
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
         return;
       }
 
-      emptyEl.classList.add('hidden');
-      listEl.innerHTML = filtered.map(vote => {
-        const status = getVoteStatus(vote);
-        const catLabel = getCategoryLabel(vote.category);
-        const periodStr = formatDisplayPeriod(vote.start, vote.end);
-        const safeMethod = escapeHtml(vote.method).replace(/\n/g, '<br>');
-        const memberBadge = vote.member
-          ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(vote.member)}</span>`
-          : '';
+      empty.classList.add("hidden");
 
-        const linkSection = vote.url && vote.url.trim() !== ''
-          ? `<a href="${escapeHtml(vote.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors">
-              <span>前往投票</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>`
-          : `<div class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-500 border border-slate-200/80 select-none">
-              <span>請開啟 ${escapeHtml(vote.app)} 參與</span>
+      grid.innerHTML = filtered.map(place => {
+        const isVisited = visitedIds.has(place.id);
+        const isFilming = place.category === "拍攝地";
+        const hasLocalAddress = place.koAddress && place.koAddress.trim() !== "";
+        const hasNaver = place.naverUrl && place.naverUrl.trim() !== "";
+        const hasGoogle = place.googleUrl && place.googleUrl.trim() !== "";
+        const imgSrc = getPlaceImageSrc(place);
+
+        const categoryBadge = isFilming
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80"><i class="fa-solid fa-clapperboard text-[10px]"></i>拍攝地</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200/80"><i class="fa-solid fa-utensils text-[10px]"></i>餐廳</span>`;
+
+        const noteHtml = place.note
+          ? `<div class="mt-3 px-3 py-2 rounded-xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-950 flex items-start gap-2">
+               <i class="fa-regular fa-note-sticky text-amber-600 mt-0.5 shrink-0"></i>
+               <span class="font-medium">${place.note}</span>
+             </div>`
+          : "";
+
+        // 智慧地圖按鈕：同時有 Naver 與 Google 時雙欄並排；只有 Google 時單欄滿版；都沒有時顯示無連結提示
+        let mapsHtml = "";
+        if (hasNaver && hasGoogle) {
+          mapsHtml = `
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-stone-100">
+              <a href="${place.naverUrl}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#03C75A]/10 text-[#029e47] hover:bg-[#03C75A] hover:text-white border border-[#03C75A]/25 transition-all">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Naver 地圖</span>
+              </a>
+              <a href="${place.googleUrl}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#4285F4]/10 text-[#2563eb] hover:bg-[#4285F4] hover:text-white border border-[#4285F4]/25 transition-all">
+                <i class="fa-solid fa-map"></i>
+                <span>Google 地圖</span>
+              </a>
             </div>`;
-
-        const adminActions = isAdmin
-          ? `<div class="flex items-center gap-1.5 pt-3 mt-3 border-t border-slate-100">
-              <button onclick="openVoteModal('${vote.id}')" class="flex-1 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">編輯</button>
-              <button onclick="deleteVote('${vote.id}')" class="flex-1 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors">刪除</button>
-            </div>`
-          : '';
+        } else if (hasGoogle) {
+          mapsHtml = `
+            <div class="pt-3 border-t border-stone-100">
+              <a href="${place.googleUrl}" target="_blank" rel="noopener noreferrer"
+                 class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#4285F4]/10 text-[#2563eb] hover:bg-[#4285F4] hover:text-white border border-[#4285F4]/25 transition-all">
+                <i class="fa-solid fa-map"></i>
+                <span>開啟 Google 地圖</span>
+              </a>
+            </div>`;
+        } else if (hasNaver) {
+          mapsHtml = `
+            <div class="pt-3 border-t border-stone-100">
+              <a href="${place.naverUrl}" target="_blank" rel="noopener noreferrer"
+                 class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#03C75A]/10 text-[#029e47] hover:bg-[#03C75A] hover:text-white border border-[#03C75A]/25 transition-all">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>開啟 Naver 地圖</span>
+              </a>
+            </div>`;
+        } else {
+          mapsHtml = `
+            <div class="pt-3 border-t border-stone-100 flex items-center text-xs text-stone-400">
+              <span><i class="fa-regular fa-compass mr-1"></i>暫無詳細座標連結</span>
+            </div>`;
+        }
 
         return `
-          <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-slate-300 transition-colors">
-            <div>
-              <!-- 頂部標籤列 -->
-              <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">${catLabel}</span>
-                  ${memberBadge}
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-50 text-slate-600 border border-slate-200">${escapeHtml(vote.app)}</span>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${status.badgeClass}">
-                  ${status.label}
+          <article class="group bg-white rounded-3xl overflow-hidden border ${isVisited ? "border-rose-300 ring-2 ring-rose-500/15" : "border-stone-200/80"} shadow-card hover:shadow-cardHover transition-all duration-300 flex flex-col">
+            <div class="relative h-40 overflow-hidden bg-paper">
+              <img
+                src="${imgSrc}"
+                alt="${place.zhName}"
+                loading="lazy"
+                onclick="openLightbox('${imgSrc}', '${place.zhName.replace(/'/g, "\\'")}', '${place.koName.replace(/'/g, "\\'")} · ${place.source.replace(/'/g, "\\'")}')"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-105"
+              />
+              <div style="display:none" class="w-full h-full bg-gradient-to-br ${place.gradient} items-center justify-center">
+                <i class="fa-solid ${place.icon} text-3xl ${place.accentColor} opacity-45 group-hover:scale-110 transition-transform duration-300"></i>
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15 pointer-events-none"></div>
+
+              <div class="absolute top-3 left-3 z-10 pointer-events-none">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border backdrop-blur-xs ${place.badgeBg}">
+                  <i class="fa-solid fa-location-pin text-[10px]"></i>
+                  ${place.region}
                 </span>
               </div>
 
-              <!-- 投票名稱 -->
-              <h2 class="text-lg font-bold text-slate-900 leading-snug mb-3">
-                ${escapeHtml(vote.title)}
-              </h2>
-
-              <!-- 投票期間 -->
-              <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 mb-3.5">
-                <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-0.5">投票期間</div>
-                <div class="text-xs sm:text-sm font-mono font-medium text-slate-800">${periodStr}</div>
-                ${vote.periodNote ? `<div class="mt-1 text-xs text-slate-500">${escapeHtml(vote.periodNote)}</div>` : ''}
-              </div>
-
-              <!-- 投票方式 -->
-              <div class="mb-4">
-                <div class="text-xs font-semibold text-slate-700 mb-1.5">投票方式</div>
-                <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1">
-                  ${safeMethod}
-                </div>
-              </div>
+              <button
+                onclick="toggleVisited(${place.id}, event)"
+                aria-label="標記已踩點"
+                title="${isVisited ? "取消已踩點" : "標記為已踩點"}"
+                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-sm ${
+                  isVisited
+                    ? "bg-rose-500 text-white animate-pop"
+                    : "bg-white/90 text-stone-400 hover:text-rose-500 hover:bg-white"
+                }"
+              >
+                <i class="fa-solid fa-heart text-sm"></i>
+              </button>
             </div>
 
-            <!-- 底部操作區 -->
-            <div>
-              <div class="flex items-center gap-2">
-                ${linkSection}
-                <button onclick="copyVoteShare('${vote.id}')" title="複製資訊轉發給粉絲" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors shrink-0 inline-flex items-center gap-1.5">
-                  <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                  <span>複製轉發</span>
-                </button>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap mb-1">
+                      ${categoryBadge}
+                      ${isVisited ? `<span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">✓ 已踩點</span>` : ""}
+                    </div>
+                    <h2 class="text-lg font-bold text-ink leading-snug group-hover:text-amber-900 transition-colors">
+                      ${place.zhName}
+                    </h2>
+                    <p class="font-local text-xs text-muted font-medium mt-0.5">
+                      ${place.koName}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 text-xs text-muted bg-paper px-3 py-2 rounded-xl border border-stone-200/60">
+                  <i class="fa-solid fa-film text-amber-600 shrink-0"></i>
+                  <span class="font-semibold text-stone-500 shrink-0">出處：</span>
+                  <span class="text-ink font-medium truncate" title="${place.source}">${place.source}</span>
+                </div>
+
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="text-ink leading-relaxed">
+                      <span class="font-semibold text-stone-500 mr-1">地址：</span>
+                      <span class="${place.zhAddress !== '無詳細地址資訊' ? 'text-ink' : 'text-stone-400 italic'}">${place.zhAddress}</span>
+                    </div>
+                  </div>
+                  ${hasLocalAddress ? `
+                    <div class="flex items-center justify-between gap-2 bg-stone-50 px-2.5 py-1.5 rounded-lg border border-stone-200/70">
+                      <span class="font-local text-[11px] text-stone-600 truncate" title="${place.koAddress}">${place.koAddress}</span>
+                      <button
+                        onclick="copyText('${place.koAddress.replace(/'/g, "\\'")}', '已複製地址')"
+                        class="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 hover:text-amber-950 bg-amber-100/80 hover:bg-amber-200/80 px-2 py-0.5 rounded-md transition-colors cursor-pointer"
+                        title="複製地址"
+                      >
+                        <i class="fa-regular fa-copy"></i>
+                        <span>複製</span>
+                      </button>
+                    </div>
+                  ` : ""}
+                </div>
+
+                ${noteHtml}
               </div>
-              ${adminActions}
+
+              ${mapsHtml}
             </div>
           </article>
         `;
-      }).join('');
+      }).join("");
     }
 
-    // 複製轉發文案
-    function copyVoteShare(id) {
-      const vote = votes.find(v => v.id === id);
-      if (!vote) return;
-      const periodStr = formatDisplayPeriod(vote.start, vote.end);
-      let text = `【ALPHA DRIVE ONE 投票提醒】\n`;
-      text += `📌 投票名稱：${vote.title}\n`;
-      if (vote.member) text += `👤 所屬成員：${vote.member}\n`;
-      text += `📱 投票 APP：${vote.app}\n`;
-      text += `⏰ 投票期間：${periodStr}\n`;
-      if (vote.periodNote) text += `💡 備註：${vote.periodNote}\n`;
-      text += `\n📝 投票方式：\n${vote.method}\n`;
-      if (vote.url) text += `\n🔗 投票連結：${vote.url}`;
-
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('已複製投票資訊，可直接貼上分享！');
-      });
-    }
-
-    // 站主管理登入/登出
-    function handleAdminToggle() {
-      if (isAdmin) {
-        isAdmin = false;
-        document.getElementById('adminPanel').classList.add('hidden');
-        document.getElementById('adminBtnText').textContent = '站主管理';
-        document.getElementById('adminToggleBtn').className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors';
-        renderVotes();
-        showToast('已退出站主管理模式');
-      } else {
-        document.getElementById('adminPasswordInput').value = '';
-        document.getElementById('loginErrorMsg').classList.add('hidden');
-        openModal('loginModal');
-        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
-      }
-    }
-
-    function submitLogin(e) {
-      e.preventDefault();
-      const inputPwd = document.getElementById('adminPasswordInput').value;
-      const currentPwd = localStorage.getItem(PWD_STORAGE_KEY) || DEFAULT_PWD;
-      if (inputPwd === currentPwd) {
-        isAdmin = true;
-        closeModal('loginModal');
-        document.getElementById('adminPanel').classList.remove('hidden');
-        document.getElementById('adminBtnText').textContent = '退出管理';
-        document.getElementById('adminToggleBtn').className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-slate-900 bg-slate-900 text-white hover:bg-slate-800 transition-colors';
-        renderVotes();
-        showToast('已登入站主管理模式');
-      } else {
-        document.getElementById('loginErrorMsg').classList.remove('hidden');
-      }
-    }
-
-    // 新增/編輯投票表單
-    function openVoteModal(id = null) {
-      const formTitle = document.getElementById('voteModalTitle');
-      if (id) {
-        const vote = votes.find(v => v.id === id);
-        if (!vote) return;
-        formTitle.textContent = '編輯投票資訊';
-        document.getElementById('voteIdInput').value = vote.id;
-        document.getElementById('voteCategoryInput').value = vote.category;
-        toggleMemberField();
-        setMemberFormValue(vote.member || '');
-        document.getElementById('voteAppInput').value = vote.app;
-        document.getElementById('voteTitleInput').value = vote.title;
-        document.getElementById('voteStartInput').value = vote.start;
-        document.getElementById('voteEndInput').value = vote.end;
-        document.getElementById('votePeriodNoteInput').value = vote.periodNote || '';
-        document.getElementById('voteMethodInput').value = vote.method;
-        document.getElementById('voteUrlInput').value = vote.url || '';
-      } else {
-        formTitle.textContent = '新增投票資訊';
-        document.getElementById('voteIdInput').value = '';
-        const defaultCat = currentTab === 'comeback' || currentTab === 'individual' ? currentTab : 'group';
-        document.getElementById('voteCategoryInput').value = defaultCat;
-        toggleMemberField();
-        setMemberFormValue(defaultCat === 'individual' && currentMember !== 'all' ? currentMember : '');
-        document.getElementById('voteAppInput').value = '';
-        document.getElementById('voteTitleInput').value = '';
-        
-        // 預設填入當前時間
-        const now = new Date();
-        const pad = n => String(n).padStart(2, '0');
-        const defaultStart = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T12:00`;
-        const nextWeek = new Date(now.getTime() + 7 * 86400000);
-        const defaultEnd = `${nextWeek.getFullYear()}-${pad(nextWeek.getMonth()+1)}-${pad(nextWeek.getDate())}T23:59`;
-        
-        document.getElementById('voteStartInput').value = defaultStart;
-        document.getElementById('voteEndInput').value = defaultEnd;
-        document.getElementById('votePeriodNoteInput').value = '';
-        document.getElementById('voteMethodInput').value = '';
-        document.getElementById('voteUrlInput').value = '';
-      }
-      openModal('voteModal');
-    }
-
-    function saveVote(e) {
-      e.preventDefault();
-      const id = document.getElementById('voteIdInput').value;
-      const category = document.getElementById('voteCategoryInput').value;
-      const newVote = {
-        id: id || 'vote-' + Date.now(),
-        category,
-        member: getMemberTagFromForm(),
-        app: document.getElementById('voteAppInput').value.trim(),
-        title: document.getElementById('voteTitleInput').value.trim(),
-        start: document.getElementById('voteStartInput').value,
-        end: document.getElementById('voteEndInput').value,
-        periodNote: document.getElementById('votePeriodNoteInput').value.trim(),
-        method: document.getElementById('voteMethodInput').value.trim(),
-        url: document.getElementById('voteUrlInput').value.trim()
-      };
-
-      if (id) {
-        const idx = votes.findIndex(v => v.id === id);
-        if (idx !== -1) votes[idx] = newVote;
-        showToast('投票資訊已更新');
-      } else {
-        votes.unshift(newVote);
-        showToast('已新增投票資訊');
-      }
-
-      saveToStorage();
-      closeModal('voteModal');
-      renderVotes();
-    }
-
-    function deleteVote(id) {
-      if (!confirm('確定要刪除這筆投票資訊嗎？')) return;
-      votes = votes.filter(v => v.id !== id);
-      saveToStorage();
-      renderVotes();
-      showToast('已刪除該筆投票');
-    }
-
-    // 備份與還原
-    function openBackupModal() {
-      document.getElementById('backupJsonArea').value = JSON.stringify(votes, null, 2);
-      openModal('backupModal');
-    }
-
-    function copyBackupJson() {
-      const area = document.getElementById('backupJsonArea');
-      navigator.clipboard.writeText(area.value).then(() => {
-        showToast('已複製備份代碼');
-      });
-    }
-
-    function downloadBackupFile() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(votes, null, 2));
-      const a = document.createElement('a');
-      a.setAttribute('href', dataStr);
-      a.setAttribute('download', `ald1_votes_backup_${new Date().toISOString().slice(0,10)}.json`);
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    function importBackupJson() {
-      try {
-        const parsed = JSON.parse(document.getElementById('backupJsonArea').value);
-        if (!Array.isArray(parsed)) throw new Error('格式錯誤');
-        votes = parsed;
-        saveToStorage();
-        renderVotes();
-        closeModal('backupModal');
-        showToast('已成功還原投票資料');
-      } catch (err) {
-        alert('JSON 格式不正確，請確認內容是否完整。');
-      }
-    }
-
-    // 修改密碼
-    function openPasswordModal() {
-      document.getElementById('newPasswordInput').value = '';
-      openModal('passwordModal');
-    }
-
-    function changeAdminPassword(e) {
-      e.preventDefault();
-      const newPwd = document.getElementById('newPasswordInput').value.trim();
-      if (newPwd.length < 4) return;
-      localStorage.setItem(PWD_STORAGE_KEY, newPwd);
-      closeModal('passwordModal');
-      showToast('站主密碼已更新');
-    }
-
-    // 通用工具
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastText').textContent = msg;
-      toast.classList.remove('translate-y-16', 'opacity-0');
-      setTimeout(() => {
-        toast.classList.add('translate-y-16', 'opacity-0');
-      }, 2600);
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    init();
+    renderCountryFilters();
+    updateStatsAndProgress();
+    renderPlaces();
   </script>
 </body>
 </html>
